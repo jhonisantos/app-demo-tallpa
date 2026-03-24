@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Geist } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -8,10 +8,15 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+});
+
 export const metadata: Metadata = {
-  title: "NOXCOM ERP",
+  title: "Tallpa | ERP Demo",
   description:
-    "Sistema de Gestão de Infraestrutura e Telecom — CRM, ERP e FSM",
+    "Plataforma de Gestão Empresarial — CRM, ERP e FSM — Tallpa Solutions",
 };
 
 export default function RootLayout({
@@ -22,10 +27,10 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${inter.variable} font-sans antialiased bg-background text-foreground`}
+        className={`${inter.variable} ${geist.variable} font-sans antialiased bg-background text-foreground`}
       >
         {children}
-        <Toaster position="top-right" richColors />
+        <Toaster position="top-right" richColors theme="dark" />
       </body>
     </html>
   );

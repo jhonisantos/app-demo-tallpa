@@ -8,6 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geist), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -46,85 +47,107 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* NOXCOM Brand Tokens */
-  --color-noxcom-primary: #237EBD;
-  --color-noxcom-secondary: #13354C;
-  --color-noxcom-bg: #F8FAFC;
+  /* Tallpa Brand Tokens */
+  --color-tallpa-bg: #0A0C10;
+  --color-tallpa-surface: #111318;
+  --color-tallpa-cyan: #00C2FF;
+  --color-tallpa-blue: #3B82F6;
+  --color-tallpa-muted: #9CA3AF;
 }
 
 :root {
-  /* NOXCOM: Background #F8FAFC */
-  --background: oklch(0.985 0.002 247);
-  /* NOXCOM: Foreground #334155 (slate-700) — leitura confortável */
-  --foreground: oklch(0.355 0.027 257);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.355 0.027 257);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.355 0.027 257);
-  /* NOXCOM: Primary #237EBD */
-  --primary: oklch(0.565 0.131 234);
+  /* Tallpa: Main dark background #0A0C10 */
+  --background: oklch(0.085 0.008 263);
+  /* Tallpa: Pure white text */
+  --foreground: oklch(1 0 0);
+
+  /* Tallpa: Surface/Cards #111318 */
+  --card: oklch(0.110 0.008 263);
+  --card-foreground: oklch(1 0 0);
+
+  --popover: oklch(0.110 0.008 263);
+  --popover-foreground: oklch(1 0 0);
+
+  /* Tallpa: Electric Blue #3B82F6 */
+  --primary: oklch(0.588 0.199 258);
   --primary-foreground: oklch(1 0 0);
-  /* NOXCOM: Secondary #13354C */
-  --secondary: oklch(0.265 0.058 237);
+
+  /* Tallpa: Slightly lighter surface for secondary elements */
+  --secondary: oklch(0.140 0.009 263);
   --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.93 0.01 240);
-  --accent-foreground: oklch(0.265 0.058 237);
+
+  /* Tallpa: Muted surface */
+  --muted: oklch(0.140 0.009 263);
+  /* Tallpa: Muted text #9CA3AF */
+  --muted-foreground: oklch(0.674 0.007 259);
+
+  /* Tallpa: Hover/focus accent */
+  --accent: oklch(0.160 0.010 263);
+  --accent-foreground: oklch(1 0 0);
+
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  /* NOXCOM: Ring matches primary */
-  --ring: oklch(0.565 0.131 234);
-  --chart-1: oklch(0.565 0.131 234);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
+
+  /* Tallpa: Glassmorphism border rgba(255,255,255,0.08) */
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+
+  /* Tallpa: Cyan glow ring #00C2FF */
+  --ring: oklch(0.776 0.155 211);
+
+  /* Chart colors — cyan/blue spectrum for dark theme */
+  --chart-1: oklch(0.776 0.155 211);
+  --chart-2: oklch(0.588 0.199 258);
+  --chart-3: oklch(0.546 0.245 262);
+  --chart-4: oklch(0.488 0.243 264);
+  --chart-5: oklch(0.424 0.199 265);
+
   --radius: 0.625rem;
-  /* NOXCOM: Sidebar with dark secondary */
-  --sidebar: oklch(0.265 0.058 237);
-  --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.565 0.131 234);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.32 0.06 237);
-  --sidebar-accent-foreground: oklch(0.95 0 0);
-  --sidebar-border: oklch(0.35 0.05 237);
-  --sidebar-ring: oklch(0.565 0.131 234);
+
+  /* Tallpa: Sidebar — same main dark bg */
+  --sidebar: oklch(0.085 0.008 263);
+  --sidebar-foreground: oklch(1 0 0);
+  /* Sidebar active — cyan #00C2FF */
+  --sidebar-primary: oklch(0.776 0.155 211);
+  --sidebar-primary-foreground: oklch(0.085 0.008 263);
+  --sidebar-accent: oklch(0.140 0.009 263);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.776 0.155 211);
 }
 
+/* No light/dark split — Tallpa is always dark */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.085 0.008 263);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.110 0.008 263);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.110 0.008 263);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(0.588 0.199 258);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.140 0.009 263);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.140 0.009 263);
+  --muted-foreground: oklch(0.674 0.007 259);
+  --accent: oklch(0.160 0.010 263);
+  --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.776 0.155 211);
+  --chart-1: oklch(0.776 0.155 211);
+  --chart-2: oklch(0.588 0.199 258);
+  --chart-3: oklch(0.546 0.245 262);
+  --chart-4: oklch(0.488 0.243 264);
+  --chart-5: oklch(0.424 0.199 265);
+  --sidebar: oklch(0.085 0.008 263);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(0.776 0.155 211);
+  --sidebar-primary-foreground: oklch(0.085 0.008 263);
+  --sidebar-accent: oklch(0.140 0.009 263);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.776 0.155 211);
 }
 
 @layer base {
